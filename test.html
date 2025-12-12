@@ -1,10 +1,126 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STEP5 test</title>
+    <title>JavaScript課題</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            margin: 10px 5px 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-secondary {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0b7dda;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #da190b;
+        }
+
+        .display-area {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            min-height: 50px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            padding: 2px 4px;
+        }
+
+        .alert {
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        table button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        #console {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+    </style>
 </head>
+
 <body>
     <!-- 設問1: 入力と表示 -->
     <div class="section">
@@ -14,22 +130,6 @@
         <div class="display-area" id="displayArea1"></div>
         <div class="alert" id="alert1"></div>
     </div>
-    <script>
-        function displayText() {
-            const input = document.getElementById('inputText1');
-            const displayArea = document.getElementById('displayArea1');
-            const alert = document.getElementById('alert1');
-            const text = input.value.trim();
-
-            if (text === '') {
-                alert.textContent = '入力値が空です。';
-                displayArea.textContent = '';
-            } else {
-                alert.textContent = '';
-                displayArea.textContent = text;
-            }
-        }
-    </script>
 
     <!-- 設問2: 背景色の変更 -->
     <div class="section">
@@ -37,17 +137,6 @@
         <button class="btn-secondary" onclick="changeBackgroundColor()">背景色を変更</button>
         <div class="display-area" id="colorDisplay">現在の背景色: white</div>
     </div>
-    <script>
-        let currentColorIndex = 0;
-        const colors = ['lightblue', 'lightgreen', 'lightcoral'];
-
-        function changeBackgroundColor() {
-            currentColorIndex = (currentColorIndex + 1) % colors.length;
-            const color = colors[currentColorIndex];
-            document.body.style.backgroundColor = color;
-            document.getElementById('colorDisplay').textContent = `現在の背景色: ${color}`;
-        }
-    </script>
 
     <!-- 設問3: ハイライトの切り替え -->
     <div class="section">
@@ -55,12 +144,6 @@
         <button class="btn-primary" onclick="toggleHighlight()">表示</button>
         <div class="display-area" id="highlightArea">このエリアのハイライトが切り替わります</div>
     </div>
-    <script>
-        function toggleHighlight() {
-            const area = document.getElementById('highlightArea');
-            area.classList.toggle('highlight');
-        }
-    </script>
 
     <!-- 設問4: テーブルへの追加 -->
     <div class="section">
@@ -85,84 +168,14 @@
         <p>※ テーブルには最大3件まで表示されます。4件目以降は古いデータから削除されます。</p>
     </div>
 
-    <script>
-    // 設問4, 5, 6: テーブルへの追加・削除・制限
-        let addCount = 0;
-        const maxRows = 3;
-
-        function addToTable() {
-            const input = document.getElementById('inputText4');
-            const text = input.value.trim();
-            const tableBody = document.getElementById('tableBody');
-            const addButton = document.getElementById('addButton');
-
-            if (text === '') return;
-
-            // 設問6: 最大3件の制限
-            if (tableBody.rows.length >= maxRows) {
-                tableBody.deleteRow(0);
-                    addCount--;
-            }
-
-            // 新しい行を追加
-            const row = tableBody.insertRow();
-            const cell1 = row.insertCell(0);
-            const cell2 = row.insertCell(1);
-
-            cell1.textContent = text;
-
-            const deleteBtn = document.createElement('button');
-            deleteBtn.textContent = '削除';
-            deleteBtn.className = 'btn-danger';
-            deleteBtn.onclick = function () {
-                deleteRow(this);
-            };
-            cell2.appendChild(deleteBtn);
-
-            addCount++;
-            document.getElementById('addCount').textContent = addCount;
-
-            // 設問4b: 3回以上の追加後、表示ボタンを非表示
-            if (addCount >= 3) {
-                addButton.style.display = 'none';
-            }
-
-            input.value = '';
-        }
-
-        // 設問5: 削除機能
-        function deleteRow(btn) {
-            const row = btn.parentNode.parentNode;
-           row.parentNode.removeChild(row);
-
-            addCount--;
-            document.getElementById('addCount').textContent = addCount;
-
-            // 設問5b: 3回未満になったら表示ボタンを再表示
-            const addButton = document.getElementById('addButton');
-            if (addCount < 3) {
-                addButton.style.display = 'inline-block';
-            }
-        }
-    </script>
-
     <!-- 設問7: ループ表示 -->
     <div class="section">
         <h2>設問7: ループ表示</h2>
         <button class="btn-secondary" onclick="displayLoop()">ループ実行</button>
         <div id="console"></div>
     </div>
-    <script>
-        function displayLoop() {
-        const consoleDiv = document.getElementById('console');
-        consoleDiv.textContent = '';
 
-        for (let i = 1; i <= 5; i++) {
-            const message = `ループ回数: ${i}\n`;
-            consoleDiv.textContent += message;
-            console.log(`ループ回数: ${i}`);
-        }
-    }
-    </script>
+    <script src="test.js"></script>
 </body>
+
 </html>
