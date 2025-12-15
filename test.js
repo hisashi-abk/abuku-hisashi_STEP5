@@ -1,3 +1,4 @@
+// 設問1: 入力と表示
 function displayText() {
     const input = document.getElementById('inputText1');
     const displayArea = document.getElementById('displayArea1');
@@ -30,36 +31,23 @@ function toggleHighlight() {
     area.classList.toggle('highlight');
 }
 
-// グローバル変数
-let addCount = 0;
-const maxRows = 3;
+// ========== 設問4: テーブルへの追加 ==========
+let addCount4 = 0;
 
-// 設問4: テーブルへの追加
-function addToTable() {
+function addToTable4() {
     const input = document.getElementById('inputText4');
     const text = input.value.trim();
 
     if (text === '') return;
 
-    // 設問6の制限チェック
-    checkAndEnforceMaxRows();
-
-    // テーブルに新しい行を追加
-    createTableRow(text);
-
-    // カウントを更新
-    updateAddCount();
-
-    // ボタンの表示を更新
-    updateAddButtonVisibility();
-
-    // 入力欄をクリア
+    createTableRow4(text);
+    updateAddCount4();
+    updateAddButtonVisibility4();
     input.value = '';
 }
 
-// 設問4: テーブル行の作成
-function createTableRow(text) {
-    const tableBody = document.getElementById('tableBody');
+function createTableRow4(text) {
+    const tableBody = document.getElementById('tableBody4');
     const row = tableBody.insertRow();
     const cell1 = row.insertCell(0);
     const cell2 = row.insertCell(1);
@@ -70,60 +58,78 @@ function createTableRow(text) {
     deleteBtn.textContent = '削除';
     deleteBtn.className = 'btn-danger';
     deleteBtn.onclick = function() {
-        deleteRow(this);
+        deleteRow4(this);
     };
     cell2.appendChild(deleteBtn);
 }
 
-// 設問4: 追加回数の更新とボタン制御
-function updateAddCount() {
-    addCount++;
-    document.getElementById('addCount').textContent = addCount;
+function updateAddCount4() {
+    addCount4++;
+    document.getElementById('addCount4').textContent = addCount4;
 }
 
-function updateAddButtonVisibility() {
-    const addButton = document.getElementById('addButton');
-    if (addCount >= 3) {
+function updateAddButtonVisibility4() {
+    const addButton = document.getElementById('addButton4');
+    if (addCount4 >= 3) {
         addButton.style.display = 'none';
     }
 }
 
-// 設問5: 削除機能
-function deleteRow(btn) {
+// ========== 設問5: 削除機能 ==========
+function deleteRow4(btn) {
     const row = btn.parentNode.parentNode;
-    removeTableRow(row);
-    decrementAddCount();
-    restoreAddButtonIfNeeded();
+    removeTableRow4(row);
+    decrementAddCount4();
+    restoreAddButtonIfNeeded4();
 }
 
-function removeTableRow(row) {
+function removeTableRow4(row) {
     row.parentNode.removeChild(row);
 }
 
-function decrementAddCount() {
-    addCount--;
-    document.getElementById('addCount').textContent = addCount;
+function decrementAddCount4() {
+    addCount4--;
+    document.getElementById('addCount4').textContent = addCount4;
 }
 
-function restoreAddButtonIfNeeded() {
-    const addButton = document.getElementById('addButton');
-    if (addCount < 3) {
+function restoreAddButtonIfNeeded4() {
+    const addButton = document.getElementById('addButton4');
+    if (addCount4 < 3) {
         addButton.style.display = 'inline-block';
     }
 }
 
-// 設問6: テストデータ制限
-function checkAndEnforceMaxRows() {
-    const tableBody = document.getElementById('tableBody');
+// ========== 設問6: テストデータ制限 ==========
+const maxRows = 3;
+
+function addToTable6() {
+    const input = document.getElementById('inputText6');
+    const text = input.value.trim();
+
+    if (text === '') return;
+
+    checkAndEnforceMaxRows6();
+    createTableRow6(text);
+    input.value = '';
+}
+
+function checkAndEnforceMaxRows6() {
+    const tableBody = document.getElementById('tableBody6');
     if (tableBody.rows.length >= maxRows) {
-        removeOldestRow();
+        removeOldestRow6();
     }
 }
 
-function removeOldestRow() {
-    const tableBody = document.getElementById('tableBody');
+function removeOldestRow6() {
+    const tableBody = document.getElementById('tableBody6');
     tableBody.deleteRow(0);
-    addCount--;
+}
+
+function createTableRow6(text) {
+    const tableBody = document.getElementById('tableBody6');
+    const row = tableBody.insertRow();
+    const cell = row.insertCell(0);
+    cell.textContent = text;
 }
 
 // 設問7: ループ表示
